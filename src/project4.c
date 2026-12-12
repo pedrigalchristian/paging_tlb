@@ -6,6 +6,18 @@
 // Email: cpedrigal@scu.edu
 // Date: 06/03/2024
 // Version: 0.0.1
+//
+// Overview:
+//   - Physical memory is 256 frames of 256 random printable characters,
+//     written to physical_memory.txt.
+//   - Each logical address read from address.txt is split into a page number
+//     (high byte) and offset (low byte).
+//   - The page is looked up in a 16-entry TLB first; on a miss the page table
+//     is used and the TLB entry is replaced in FIFO order.
+//   - For each address the program prints the page, offset, TLB hit/miss,
+//     frame, and the character stored there.
+//
+// Build and run: `make && ./project4.out > output.txt`
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -55,17 +67,23 @@ struct TLB {
 typedef struct TLB TLB_t;
 
 // Generate random integer
+// Returns a uniformly distributed integer in [min, max].
 int randomInteger(int min, int max);
 
 // Access Bit at position
+// Declared but not used or defined (see test/binary_operators.c).
 int accessBit(const char* value, int bit);
 
 // Translate logical to phyiscal address
+// Returns the frame number for logic_mem's page, consulting the TLB first and
+// the page table on a miss (and then caching the result in the TLB, FIFO).
 int translateAddress(LogicalAddress_t* logic_mem,
                     PageTableEntry_t* page_tbl,
                     TLB_t* tlb);
 
 
+// Build physical memory, page table, and TLB, then translate every address in
+// address.txt and print the results. Returns -1 if a file cannot be opened.
 int main(int argc, char* argv[]) { 
 
     // Seed the random number generator

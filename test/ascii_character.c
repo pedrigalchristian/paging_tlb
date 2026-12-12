@@ -1,3 +1,10 @@
+// ascii_character.c
+//
+// Scratch test: printing characters by ASCII code and why a `const char*`
+// array element must point to a real char array rather than hold characters.
+//
+// Author: Christian Pedrigal
+
 #include <stdlib.h>
 #include <stdio.h>
 

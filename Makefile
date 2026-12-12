@@ -1,3 +1,13 @@
+# Makefile for the paging/TLB simulator.
+#
+#   make          Build src/*.c into project4.out (objects go in bin/)
+#   make clean    Remove objects and executables
+#   make test     Print the resolved sources, objects, and flags
+#
+# Note: `make TEST=1` links every file in test/ into one program, which fails
+# because each test has its own main(). Build a single test with, for
+# example, `make TEST=1 SOURCES=test/random_integer.c`.
+
 # Directories
 # Run test script with `make TEST=1`
 ifdef TEST

@@ -1,7 +1,14 @@
+// random_integer.c
+//
+// Scratch test: generate a random lowercase letter with rand().
+//
+// Author: Christian Pedrigal
+
 #include <stdlib.h>
 #include <stdio.h>
 
 
+// Returns a random integer in [min, max].
 int random_integer(int min, int max) {
     return (int)(min + rand() % (max - min + 1));
     // How does this work?

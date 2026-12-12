@@ -1,3 +1,10 @@
+// project4_ver1.c
+//
+// First draft of src/project4.c (paging and TLB simulation), kept for
+// reference.
+//
+// Author: Christian Pedrigal
+
 #include <stdio.h>
 #include <stdlib.h>
 
